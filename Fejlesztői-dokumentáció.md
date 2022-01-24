@@ -9,6 +9,8 @@ Ezeket a ciklusokat most úgy állítottuk be az aktuális idő másodpercéhez 
 A reggel 8 órás 10-19 másodperc közt van, a 10 órás 20-29, a 16 órás 30-39, a 18 órás 40-49, a 22 órás 50-59, végül az éjszakai takarék mód 00-09-ig tart. A képernyőre kiírja, hogy melyik fajta világítás van éppen alkalmazva, a pontos időt és új sorban a másodpercet.
 A futtatás leállításához a Ctrl-c kombinációt kell alkalmazni.
 
+Az Adafruit fejlesztőinek különböző file-jai, driverjei sokat segítettek az eszközök működtetésében.
+
 A kód futtatása
 ---------------------------------------
 A Raspberry Pi elindítása és a terminál megnyitása után az alábbi lépések szükségesek a két projekt elindítására:
@@ -23,6 +25,9 @@ Ha a **fénycsík idő szerinti üzemeltetését** akarjuk elindítani ->
 
 A készülék tudja kezelni a Python 3.0-át, ezért mindkét módon (python vagy python3) lefut a kódunk.
 
+
+Az első (Hőmérséklet és Páratartalom kiírása, tweetelése) projekt
+============
 
 A hőmérséklet és páratartalom szenzora
 ---------------------------------------
@@ -99,3 +104,71 @@ A megfelelő kulcsokat megadva engedélyt kapunk, hogy a kiválasztott Twitter f
     print("Tweetelés->\n", sztring)
 ```
 Ahogy látszik, Tweetelni sztringeket továbbítunk, amihez minden adatot a végén át kellett konvertálni sztringekké. A végén kiírja ezt a terminálunkra is: Tweetelés-> Ide pedig a kitett üzenetet.
+
+A második (LED fénysor idő szerinti üzemeltetése) projekt
+============
+
+A fénycsík beállítása, konfigurálása
+---------------------------------------
+```
+# LED strip configuration:
+    LED_COUNT      = 29      # Number of LED pixels.
+    LED_PIN        = 18      # GPIO pin connected to the pixels (18 uses PWM!).
+    #LED_PIN        = 10      # GPIO pin connected to the pixels (10 uses SPI /dev/spidev0.0).
+    LED_FREQ_HZ    = 800000  # LED signal frequency in hertz (usually 800khz)
+    LED_DMA        = 10      # DMA channel to use for generating signal (try 10)
+    LED_BRIGHTNESS = 255     # Set to 0 for darkest and 255 for brightest
+    LED_INVERT     = False   # True to invert the signal (when using NPN transistor level shift)
+    LED_CHANNEL    = 0       # set to '1' for GPIOs 13, 19, 41, 45 or 53
+```
+- Az alapvető konfigurálás olyan LED sorra volt, amin csak 16 darab fényt tartalmazott, a miénk 29-et.
+
+Idővel kapcsolatos beállítások
+---------------------------------------
+```
+now=datetime.datetime.now()
+sec=now.strftime("%S")
+josec=int(sec)
+```
+Ugyanúgy, mint az elsőben. Lekértük a pontos időt, de itt nekünk majd csak a másodperc fog kelleni. El is mentettük az aktuálisat egy változóba (josec).
+
+Egy alap fény mintája
+---------------------------------------
+```
+    def Alap(strip, color, wait_ms=100):
+        for i in range(strip.numPixels()):
+            strip.setPixelColor(i, color)
+            strip.show()
+            time.sleep(wait_ms/1000.0)
+```
+- Az utolsó paraméterében be lehet állítani, hogy milyen gyorsan változtassa meg a színét az előző mintáról.
+- Az utolsó sorban megint altatjuk, hogy mikor vizsgálja meg újra az időt.
+
+Egy példa a másodperc vizsgálására és az **Esti fény" beállítására
+---------------------------------------
+```
+    if(josec>=50 and josec<=59):
+        print ('Esti feny')
+        Esti(strip, Color(100, 100, 20))
+        now=datetime.datetime.now()
+        sec=now.strftime("%S")
+        josec=int(sec)
+        print(now.strftime("%H:%M:%S"))
+        print (josec)
+```
+- Megvizsgáljuk az elején a frissített, jelenlegi másodpercet
+- A **Color()** függvényben megadjuk az RGB színeket.
+- Majd lefrissítjük a következő ciklusnak az időt.
+- A végén kiíratjuk, amit ki akarunk.
+
+Program és/vagy LED csík kikapcsolása
+---------------------------------------
+```
+        except KeyboardInterrupt:
+            if args.clear:
+                colorWipe(strip, Color(0,0,0), 10)
+    for i in range(strip.numPixels()):
+            strip.setPixelColor(i, Color(0,0,0))
+    strip.show()
+```
+Ha a user leállítja a folyamatot (Ctrl-c), akkor kikapcsolnak a LEDek.
