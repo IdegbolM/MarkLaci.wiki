@@ -1,2 +1,2 @@
-Felhasználói útmutató
+Felhasznált eszközök
 =======================
