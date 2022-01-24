@@ -22,5 +22,11 @@ Felhasznált eszközök
 
 GPIO18-ba kellett kapcsolni a programért felelős pin-t mert a szalag PWM (pulse width modulation) szabályozása működik.
 
+4. A megfelelő driverek letöltése.
+
+5. A driverek és a programunk összehangolása
+
+6.  Tesztelés és az esetleges problémák kiküszöbölése. 
+
 
 
