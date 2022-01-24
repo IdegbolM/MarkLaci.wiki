@@ -4,3 +4,6 @@ Kezdőlap
 
 Készítették:
 -----------------------
+
+- Kocsis Márk - G9KUB3
+- Gál László - HGH0BN
