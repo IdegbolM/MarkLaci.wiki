@@ -20,7 +20,7 @@ Felhasznált eszközök
 
 3. A LED fény csík a Raspberry-hez való csatlakoztatása
 
-GPIO18-ba kellett kapcsolni a programért felelős pin-t mert a szalag PWM (pulse width modulation) szabályozása működik.
+  GPIO18-ba kellett kapcsolni a programért felelős pin-t mert a szalag PWM (pulse width modulation) szabályozása működik.
 
 4. A megfelelő driverek letöltése.
 
