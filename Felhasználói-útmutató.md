@@ -11,5 +11,5 @@ Felhasznált eszközök
 - HDMI/ Micro-HDMI adapter kábel 5.1V
 - WS2812b RGB LED szalag
 
-
+![teszt](én_.jpg)
 
