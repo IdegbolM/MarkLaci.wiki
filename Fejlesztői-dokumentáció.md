@@ -1,5 +1,5 @@
 Bevezetés
----------------------------------------
+============
 Az OLED és a hőmérséklet/páratartalom-leolvasó eszköz egy programban futnak le (Program.py), vagyis egy forráskód tartozik hozzájuk. A kijelző igényel egy plusz .ttf (TrueTypeFont) file-t, ami a hozzá tartozó **OLED** nevezetű mappában van elhelyezve a forráskód mellett. Az érzékelő megméri a hőmérsékletet és a páratartalmat, amit kiír a kijelző gyors frissítésekkel. Miután lejárt a kiíratás (a kódon belül állítható), a legutolsó mérést (Hőmérséklet, Páratartalom, A mérés ideje) kiposztolja a Twitter **[oldalunkra](https://twitter.com/kristofdonat)**.
 Ha nem akarjuk, hogy végigfusson a kód, akkor a  leállításához a Ctrl-c kombinációt kell alkalmazni.
 
@@ -82,3 +82,20 @@ A kijelző
 - A 3. először egy fehér hátteret (téglalapot) felvillant, majd a 4. ezt egy feketével helyettesíti.
 - Utána megadjuk, hogy mit (/miket) írjon ki pozícionálva az OLED. Itt még csak megadtuk, hogy majd mi legyen az, amikor meghívjuk a következő sort (oled.image(image)). Ekkor összerakja nekünk a képet és az oled.show() sorral kinyomja a képernyőre.
 - Az utolsó sor megadja, hogy mennyi ideig "aludjon" a frissítések közt.
+
+Tweetelés
+---------------------------------------
+```
+    auth = tweepy.OAuthHandler('kulcs','kulcs')
+    auth.set_access_token('kulcs','kulcs')
+
+    api = tweepy.API(auth)
+```
+A megfelelő kulcsokat megadva engedélyt kapunk, hogy a kiválasztott Twitter fiókra posztolhassunk.
+
+```
+    sztring = "Hőmérséklet: " + str(TEMP) + " C°, Páratartalom: " + str(HUM) + " %, Mérés ideje: " + str (now.strftime("%H:%M:%S"))
+    api.update_status(sztring)
+    print("Tweetelés->\n", sztring)
+```
+Ahogy látszik, Tweetelni sztringeket továbbítunk, amihez minden adatot a végén át kellett konvertálni sztringekké. A végén kiírja ezt a terminálunkra is: Tweetelés-> Ide pedig a kitett üzenetet.
