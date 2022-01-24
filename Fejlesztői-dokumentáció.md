@@ -1,2 +1,5 @@
 Bevezetés
-=======================
+---------------------------------------
+Az OLED és a hőmérséklet/páratartalom-leolvasó eszköz egy programban futnak le (Program.py), vagyis egy forráskód tartozik hozzájuk. A kijelző igényel egy plusz .ttf (TrueTypeFont) file-t, ami a hozzá tartozó **OLED** nevezetű mappában van elhelyezve a forráskód mellett. Az érzékelő megméri a hőmérsékletet és a páratartalmat, amit kiír a kijelző gyors frissítésekkel. Miután lejárt a kiíratás (a kódon belül állítható), a legutolsó mérést (Hőmérséklet, Páratartalom, A mérés ideje) kiposztolja a Twitter **[oldalunkra](https://twitter.com/kristofdonat)**.
+
+A LED szalagunkhoz csupán csak egy program tartozik (LED_mi.py), ami a **LED** nevezetű mappában található. Ez a fénysor az idő múlásával / változásával váloztatja színét és erősségét. Például egy irodában 
