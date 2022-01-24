@@ -42,4 +42,43 @@ A hőmérséklet és páratartalom szenzora
 Két függvény van definiálva, hogy lekérdezze az I2C-re kötött szenzorunkról az adatokat.
 - A ***temperature*** -> a hőmérséklet megadásáért felel
 - A ***relative_humidity*** -> a páratartalom megadásáért felel
-Mindkettőt később egy változóba kell eltárolni.
+
+Mindkettőt később egy változóba kell eltárolni. ->
+```
+    TEMP=am.temperature
+    HUM=am.relative_humidity
+```
+
+Idővel kapcsolatos dolgok
+---------------------------------------
+```
+    now=datetime.datetime.now()
+    now.strftime("%H:%M:%S")
+    now.strftime("%S")
+```
+- Az első sor felel a lekérdezésért, a másodikkal a printf() függvény paramétereként megadva tudjuk kiíratni (óra:perc:másodperc).
+- Az utolsó sor a LEDes projektbe kell, így vizsgáljuk a jelenlegi másodpercet.
+
+A kijelző
+---------------------------------------
+```
+    oled.fill(0)
+    oled.show()
+
+    draw.rectangle((0, 0, oled.width, oled.height), outline=255, fill=255)
+    draw.rectangle((0, 0, oled.width, oled.height), outline=0, fill=0)
+
+    draw.text((0, 0), "Hömérséklet: " + str(TEMP) + " C°", font=font, fill=255)
+    draw.text((0, 16), "Páratartalom: " + str(HUM) + "%", font=font, fill=255)
+    draw.text((0, 32), "Utoljára mérve: ", font=font, fill=255)
+    draw.text((39, 48), now.strftime("%H:%M:%S"), font=font, fill=255)
+
+    oled.image(image)
+    oled.show()
+    time.sleep(.1)
+
+```
+- Az első két sor letisztítja a kijelzőt.
+- A 3. először egy fehér hátteret (téglalapot) felvillant, majd a 4. ezt egy feketével helyettesíti.
+- Utána megadjuk, hogy mit (/miket) írjon ki pozícionálva az OLED. Itt még csak megadtuk, hogy majd mi legyen az, amikor meghívjuk a következő sort (oled.image(image)). Ekkor összerakja nekünk a képet és az oled.show() sorral kinyomja a képernyőre.
+- Az utolsó sor megadja, hogy mennyi ideig "aludjon" a frissítések közt.
